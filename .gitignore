@@ -12,3 +12,6 @@ next-env.d.ts
 /video/download (4).jpg
 /public/art/arch-art.jpg
 /public/art/bouquet.webp
+
+.vercel
+.env*

@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+renders
+/download.jpg
+/video
+/gemini_generated_video_fd8208fc.mp4
+/public/art/arch-art.jpg
+/public/art/bouquet.webp
