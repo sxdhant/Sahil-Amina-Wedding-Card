@@ -1,0 +1,715 @@
+/* Website only: page layout, interaction and movement. */
+
+html {
+  background-color: var(--champagne);
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+html.is-locked,
+html.is-locked body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Wide screens: the card sits in the middle of a quiet champagne wall. */
+@media (min-width: 560px) {
+  html {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 14l5.3 5.2 7.5.1.1 7.5L50 32l-5.1 5.2-.1 7.5-7.5.1L32 50l-5.3-5.2-7.5-.1-.1-7.5L14 32l5.1-5.2.1-7.5 7.5-.1z' fill='none' stroke='%23b89a65' stroke-opacity='.28'/%3E%3C/svg%3E");
+  }
+}
+
+.stage {
+  position: relative;
+}
+
+.phone {
+  position: relative;
+  width: min(100%, 430px);
+  margin: 0 auto;
+  overflow: clip;
+  background: var(--ivory);
+  outline: 0;
+}
+
+@media (min-width: 560px) {
+  .phone {
+    box-shadow: 0 0 60px rgba(88, 66, 40, 0.16);
+  }
+}
+
+.stage > .draft-note {
+  position: fixed;
+  left: max(8px, calc(50% - 207px));
+}
+
+:focus-visible {
+  outline: 2px solid var(--brown);
+  outline-offset: 3px;
+}
+
+/* ── Opening ── */
+
+.opening {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 40;
+  width: min(100%, 430px);
+  height: 100svh;
+  min-height: 100%;
+  translate: -50% 0;
+  transition: opacity 0.95s ease;
+}
+
+.opening.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opening .box-lid {
+  transition: transform 1.9s cubic-bezier(0.55, 0.06, 0.22, 1) 0.18s;
+}
+
+.opening .box-floor::after,
+.opening .box-card .crescent,
+.opening .boxscene-dusk {
+  transition: opacity 1.3s ease;
+}
+
+.opening .box-bloom {
+  transition: opacity 1.7s ease 0.35s;
+}
+
+.opening .boxscene-stage {
+  transition: scale 2.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.opening:not(.is-closed) .boxscene-stage {
+  scale: 1.09;
+}
+
+.opening:not(.is-closed) .cast {
+  animation: cast 2.6s ease-out 0.55s both;
+}
+
+.opening:not(.is-closed) .box-motes i {
+  animation: mote 2.2s ease-out calc(0.65s + var(--n) * 0.13s) both;
+}
+
+@keyframes cast {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.65);
+  }
+  45% {
+    opacity: 0.28;
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.85);
+  }
+}
+
+@keyframes mote {
+  from {
+    opacity: 0;
+    translate: 0 0;
+  }
+  25% {
+    opacity: 0.95;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -140px;
+  }
+}
+
+/* A faint breathing glow asks to be touched. */
+.opening.is-closed .box-shadow {
+  animation: breathe-shadow 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes breathe-shadow {
+  to {
+    opacity: 0.78;
+  }
+}
+
+.opening-caption {
+  transition: opacity 0.6s ease;
+}
+
+.opening:not(.is-closed) .opening-caption {
+  opacity: 0;
+}
+
+.opening-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.opening-hit:focus-visible {
+  outline-offset: -8px;
+}
+
+/* ── Hero ── */
+
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 580px;
+}
+
+.hero .invite {
+  height: 100%;
+}
+
+.hero.is-in .invite-backdrop {
+  animation: drift 28s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.03);
+  }
+  to {
+    transform: scale(1.15);
+  }
+}
+
+.hero .rv,
+.hero .letters .l {
+  opacity: 0;
+}
+
+.hero .rv {
+  translate: 0 7px;
+}
+
+.hero .letters .l {
+  filter: blur(9px);
+  translate: 0 0.16em;
+}
+
+.hero.is-in .rv {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 1.2s ease calc(0.15s + var(--i) * 0.3s),
+    translate 1.2s ease calc(0.15s + var(--i) * 0.3s);
+}
+
+.hero .invite-name {
+  --start: 0.75s;
+}
+
+.hero .invite-name.is-second {
+  --start: 1.65s;
+}
+
+.hero.is-in .letters .l {
+  opacity: 1;
+  filter: blur(0);
+  translate: 0 0;
+  transition:
+    opacity 0.9s ease calc(var(--start) + var(--n) * 0.085s),
+    filter 0.9s ease calc(var(--start) + var(--n) * 0.085s),
+    translate 0.9s ease calc(var(--start) + var(--n) * 0.085s);
+}
+
+.hero .invite-arch .draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.hero.is-in .invite-arch .draw {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2.8s cubic-bezier(0.45, 0, 0.2, 1) 0.1s;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: calc(2.6svh + 18px);
+  left: 50%;
+  z-index: 2;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  border-right: 1.2px solid var(--gold);
+  border-bottom: 1.2px solid var(--gold);
+  rotate: 45deg;
+  opacity: 0;
+}
+
+.hero.is-in .scroll-cue {
+  animation: cue 2.4s ease-in-out 3.6s infinite;
+}
+
+@keyframes cue {
+  0%,
+  100% {
+    opacity: 0.25;
+    translate: 0 -3px;
+  }
+  50% {
+    opacity: 1;
+    translate: 0 3px;
+  }
+}
+
+.motes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ── Shared section rhythm ── */
+
+.section {
+  position: relative;
+  padding: 92px 0 84px;
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  margin-top: 24px;
+}
+
+.actions .button {
+  width: min(78cqw, 290px);
+}
+
+.button {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: var(--champagne);
+  }
+  .button.is-solid:hover {
+    background: #3f3731;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  translate: 0 14px;
+  transition:
+    opacity 1.15s ease,
+    translate 1.15s cubic-bezier(0.22, 0.61, 0.2, 1);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.section-head .divider .draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.8s ease 0.35s;
+}
+
+.section-head.is-in .divider .draw {
+  stroke-dashoffset: 0;
+}
+
+/* ── Save the date ── */
+
+.save {
+  background: linear-gradient(180deg, var(--ivory), #f3ede2 55%, var(--ivory));
+}
+
+.save-scroll .scroll-sheet {
+  transition: grid-template-rows 1.5s cubic-bezier(0.42, 0, 0.16, 1);
+}
+
+.save-scroll.is-dragging .scroll-sheet {
+  transition: none;
+}
+
+.tassel {
+  align-self: flex-start;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 24px;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tassel:active {
+  cursor: grabbing;
+}
+
+.tassel .tassel-art {
+  transform-origin: 50% 0;
+}
+
+.is-closed .tassel .tassel-art {
+  animation: sway-tassel 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes sway-tassel {
+  from {
+    rotate: -4deg;
+  }
+  to {
+    rotate: 4deg;
+  }
+}
+
+.save-hint {
+  margin-top: 10px !important;
+  color: var(--brown-soft);
+  font-size: 13.5px;
+}
+
+.save-after {
+  margin-top: 40px;
+}
+
+.countdown-done {
+  max-width: 22ch;
+  margin: 0 auto !important;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+/* ── Festivities ── */
+
+.festivities {
+  overflow: hidden;
+}
+
+/* The celebrations sit side by side; the next card peeks in to invite a swipe. */
+.event-list {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  /* Bleed to the screen edges, with room for the card shadows. */
+  margin: 0 calc(50% - 50cqw);
+  padding: 4px 13cqw 30px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.event-list::-webkit-scrollbar {
+  display: none;
+}
+
+.event-list > li {
+  flex: 0 0 74cqw;
+  scroll-snap-align: center;
+}
+
+.event-list .event {
+  width: 100%;
+}
+
+.event-dots {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.event-dots button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: radial-gradient(circle, transparent 3px, var(--gold) 3.5px 4.5px, transparent 5px);
+  cursor: pointer;
+}
+
+.event-dots button.is-current {
+  background: radial-gradient(circle, var(--gold) 4.5px, transparent 5px);
+}
+
+.flora-anchor {
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  pointer-events: none;
+}
+
+.flora-anchor.is-first {
+  top: 20px;
+  height: 160px;
+}
+
+.flora-anchor.is-middle {
+  top: 52%;
+  height: 160px;
+}
+
+.float {
+  position: absolute;
+  width: 34cqw;
+}
+
+.float img {
+  width: 100%;
+  height: auto;
+}
+
+.float.is-right {
+  right: -11cqw;
+}
+
+.float.is-left {
+  left: -13cqw;
+}
+
+/* ── Our story ── */
+
+.story {
+  background: linear-gradient(180deg, var(--ivory), #f4eee4);
+}
+
+.gallery {
+  --slide: min(72cqw, 310px);
+  display: flex;
+  gap: 18px;
+  /* A scroll box clips its shadows, so give them room and take the space back. */
+  margin: -28px 0 -22px;
+  padding: 32px calc((100cqw - var(--slide)) / 2) 48px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery:focus-visible {
+  outline-offset: -2px;
+}
+
+.slide {
+  flex: 0 0 var(--slide);
+  scroll-snap-align: center;
+}
+
+.slide .photo-frame {
+  opacity: 0.62;
+  scale: 0.95;
+  transition:
+    opacity 0.6s ease,
+    scale 0.6s ease;
+}
+
+.slide.is-active .photo-frame {
+  opacity: 1;
+  scale: 1;
+}
+
+.slide figcaption {
+  margin-top: 14px;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 19px;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+}
+
+.dots button {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  place-items: center;
+}
+
+.dots button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--gold-ink);
+  rotate: 45deg;
+}
+
+.dots button[aria-current]::before {
+  background: var(--gold-ink);
+}
+
+/* ── Reception ── */
+
+.reception-section .rv {
+  opacity: 0;
+  translate: 0 8px;
+}
+
+.reception-section.is-in .rv {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 1.1s ease calc(var(--i) * 0.2s),
+    translate 1.1s ease calc(var(--i) * 0.2s);
+}
+
+/* ── Location ── */
+
+.route .actions {
+  margin-top: 20px;
+}
+
+.route .actions .button {
+  width: min(70cqw, 280px);
+}
+
+.copy-status {
+  margin-top: 10px !important;
+  color: var(--brown-soft);
+  font-size: 13px;
+}
+
+.copy-status:empty {
+  margin-top: 0 !important;
+}
+
+.location .route-reveal {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.location.is-in .route-reveal {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2.6s cubic-bezier(0.45, 0, 0.25, 1) 0.3s;
+}
+
+.location .route-pin {
+  opacity: 0;
+}
+
+.location.is-in .route-pin {
+  animation: pin 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) 2.5s both;
+}
+
+@keyframes pin {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ── Closing ── */
+
+.closing-section .closing {
+  min-height: 100svh;
+}
+
+.closing-section .rv {
+  opacity: 0;
+}
+
+.closing-section.is-in .rv {
+  opacity: 1;
+  transition: opacity 1.5s ease calc(var(--i) * 0.35s);
+}
+
+.closing-section .closing-lantern {
+  animation: swing 6.5s ease-in-out infinite alternate;
+}
+
+.closing-section .closing-lantern.is-right {
+  animation-duration: 8s;
+  animation-delay: -3s;
+}
+
+@keyframes swing {
+  from {
+    rotate: -2.2deg;
+  }
+  to {
+    rotate: 2.2deg;
+  }
+}
+
+.closing-section .lantern-halo {
+  animation: glow 4.2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    opacity: 0.62;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Reduced motion: everything is simply there. ── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero.is-in .scroll-cue {
+    opacity: 1;
+  }
+
+  .location.is-in .route-pin {
+    opacity: 1;
+  }
+
+  .slide .photo-frame {
+    scale: 1;
+  }
+}
+
+
+/* The arrow sits just under the couple. */
+.hero .scroll-cue {
+  bottom: calc(2.6svh + 8px);
+}

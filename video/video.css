@@ -1,0 +1,242 @@
+/* Video only. The frame is 432 × 768 CSS pixels, drawn at 2.5× to 1080 × 1920.
+   The shared look lives in design/design.css; this file fits it to one screen. */
+
+html,
+body {
+  margin: 0;
+}
+
+.v-frame {
+  /* 1% of the video's height, so previews match the render. */
+  --vh: 7.68px;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ivory);
+}
+
+.v-center,
+.v-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.v-center {
+  justify-content: center;
+}
+
+.v-frame .section-head {
+  margin-bottom: 28px;
+}
+
+.v-motes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Things that stand in the same place, one after another. */
+.v-stack {
+  display: grid;
+  width: 100%;
+  justify-items: center;
+}
+
+.v-stack > * {
+  grid-area: 1 / 1;
+  align-self: start;
+}
+
+/* ── Opening ── */
+
+/* The view eases down as the lid rises, so the whole lid stays in frame. */
+.v-box .boxscene-stage {
+  scale: var(--push);
+  translate: 0 var(--sink);
+}
+
+/* Quieter than on the website: here it is watched, not glimpsed after a tap. */
+.v-box .cast {
+  top: calc(50% + var(--sink));
+  filter: opacity(0.62) blur(1.5px);
+}
+
+.v-box .flora-top {
+  translate: calc(var(--drift) * -1) var(--drift);
+}
+
+.v-box .flora-bottom {
+  translate: var(--drift) calc(var(--drift) * -1);
+}
+
+/* ── Save the date ── */
+
+.v-save {
+  padding-top: 34px;
+  background: linear-gradient(180deg, var(--ivory), #f3ede2 55%, var(--ivory));
+}
+
+.v-follow {
+  scale: 0.9;
+  transform-origin: 50% 0;
+  width: 100%;
+}
+
+.v-tassel {
+  display: block;
+  align-self: flex-start;
+  transform-origin: 50% 0;
+}
+
+/* ── Festivities ── */
+
+.v-festivities {
+  padding-top: 76px;
+}
+
+.v-festivities .event {
+  width: 344px;
+}
+
+.v-sprig {
+  position: absolute;
+  width: 34cqw;
+  height: auto;
+  pointer-events: none;
+}
+
+.v-sprig.is-right {
+  top: 22px;
+  right: -13cqw;
+}
+
+.v-sprig.is-left {
+  bottom: 4px;
+  left: -17cqw;
+}
+
+/* ── Our story ── */
+
+.v-story {
+  padding-top: 86px;
+  background: linear-gradient(180deg, var(--ivory), #f4eee4);
+}
+
+.v-story figure {
+  width: 310px;
+}
+
+.v-story figcaption {
+  margin-top: 14px;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 20px;
+}
+
+.v-dots {
+  display: flex;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.v-dots i {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--gold-ink);
+  rotate: 45deg;
+}
+
+.v-dots i.is-current {
+  background: var(--gold-ink);
+}
+
+/* ── Grand reception ── */
+
+.v-champagne {
+  background: linear-gradient(180deg, #f3ecde, #e9ddc9 45%, #efe6d6);
+}
+
+.v-reception .reception {
+  width: 100%;
+  padding: 0 7cqw;
+  overflow: visible;
+  background: none;
+}
+
+.v-reception .reception-posy {
+  width: 80cqw;
+  margin: 0 0 -13cqw 0;
+}
+
+.v-reception .reception-card {
+  padding: 50px 24px 34px;
+}
+
+.v-reception .reception-title {
+  font-size: 38px;
+}
+
+.v-reception .reception-divider {
+  margin: 8px 0 14px;
+}
+
+.v-reception .reception-names {
+  margin-top: 12px !important;
+}
+
+.v-reception .reception-when {
+  margin-top: 14px !important;
+}
+
+.v-reception .reception-note {
+  margin-top: 12px !important;
+}
+
+.v-reception .reception-rose {
+  width: 38cqw;
+  left: -4cqw;
+  bottom: -15cqw;
+  translate: 0 var(--float);
+}
+
+.v-reception .reception-jasmine {
+  width: 42cqw;
+  right: -7cqw;
+  bottom: -13cqw;
+  translate: 0 calc(var(--float) * -1);
+}
+
+/* ── Location ── */
+
+.v-location .route-pin {
+  opacity: var(--pin-seen);
+  translate: 0 calc((1 - var(--pin)) * -14px);
+}
+
+/* ── Closing ── */
+
+.v-closing .closing {
+  height: 100%;
+  min-height: 0;
+  padding: 52px 9cqw 104px;
+}
+
+.v-follow .gloss {
+  animation: none;
+}
+
+.v-frame .invite-name .l,
+.v-frame .opening-names,
+.v-frame .reception-names,
+.v-frame .closing-names,
+.v-gloss .invite-name .l,
+.v-gloss .opening-names,
+.v-gloss .reception-names,
+.v-gloss .closing-names {
+  animation: none;
+}

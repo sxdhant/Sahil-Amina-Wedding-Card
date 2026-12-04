@@ -1,0 +1,30 @@
+{
+  "name": "sahil-wedding-card-2",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "art": "node scripts/art/make-art.mjs",
+    "video:studio": "remotion studio video/index.ts",
+    "video": "remotion render video/index.ts Invitation renders/invitation.mp4"
+  },
+  "dependencies": {
+    "@fontsource/amiri": "^5.3.0",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/lato": "^5.3.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.548",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "remotion": "4.0.548",
+    "sharp": "^0.35.6",
+    "typescript": "^5"
+  }
+}

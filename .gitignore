@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+renders/
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.env*
+
+# Unused pictures kept only on this computer
+/download.jpg
+/video/download (4).jpg
+/public/art/arch-art.jpg
+/public/art/bouquet.webp
