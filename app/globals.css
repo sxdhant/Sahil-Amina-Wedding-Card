@@ -1102,7 +1102,7 @@ html.is-locked body {
   --wash: #ffcf3f !important;
   --accent: #d89400 !important;
   --ink: #9a6200;
-  --posy: sepia(0.9) saturate(3.2) hue-rotate(-6deg);
+  --posy: url("/art/posy-haldi.webp");
 }
 
 .festivities .event[data-event="nikah"] {
@@ -1110,7 +1110,7 @@ html.is-locked body {
   --wash: #a9c4a2 !important;
   --accent: #4f7a5a !important;
   --ink: #2f5a41;
-  --posy: saturate(1.2);
+  --posy: url("/art/posy-nikah.webp");
 }
 
 .festivities .event[data-event="reception"] {
@@ -1118,12 +1118,12 @@ html.is-locked body {
   --wash: #b08463 !important;
   --accent: #7a4a2b !important;
   --ink: #5f3820;
-  --posy: sepia(0.75) saturate(1.5) brightness(0.92);
+  --posy: url("/art/posy-walima.webp");
 }
 
 .festivities .event {
   position: relative;
-  filter: drop-shadow(0 0 1px #c99b45) drop-shadow(0 14px 18px rgba(88, 66, 40, 0.2));
+  filter: none;
 }
 
 .festivities .event-line {
@@ -1149,14 +1149,14 @@ html.is-locked body {
 
 .festivities .event-crown > svg:first-child {
   position: relative;
-  z-index: -2;
+  z-index: 0;
 }
 
 .festivities .event-crown::before {
   content: "";
   position: absolute;
   inset: 24% 0 0;
-  z-index: -1;
+  z-index: 1;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='xMidYMin meet'%3E%3Cpath d='M36 0V82' stroke='%23a8842f' stroke-width='0.6'/%3E%3Cpath d='M36 4Q40 8 36 12Q32 8 36 4Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M36 13Q40 17 36 21Q32 17 36 13Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M36 22Q40 26 36 30Q32 26 36 22Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M36 31Q40 35 36 39Q32 35 36 31Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M36 40Q40 44 36 48Q32 44 36 40Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M36 49Q40 53 36 57Q32 53 36 49Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M36 58Q40 62 36 66Q32 62 36 58Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M36 67Q40 71 36 75Q32 71 36 67Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M36 78L40 84L36 92L32 84Z' fill='%23b88a30'/%3E%3Cpath d='M50 0V56' stroke='%23a8842f' stroke-width='0.6'/%3E%3Cpath d='M50 4Q54 8 50 12Q46 8 50 4Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M50 13Q54 17 50 21Q46 17 50 13Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M50 22Q54 26 50 30Q46 26 50 22Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M50 31Q54 35 50 39Q46 35 50 31Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M50 40Q54 44 50 48Q46 44 50 40Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M50 52L54 58L50 66L46 58Z' fill='%23b88a30'/%3E%3Cpath d='M64 0V70' stroke='%23a8842f' stroke-width='0.6'/%3E%3Cpath d='M64 4Q68 8 64 12Q60 8 64 4Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M64 13Q68 17 64 21Q60 17 64 13Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M64 22Q68 26 64 30Q60 26 64 22Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M64 31Q68 35 64 39Q60 35 64 31Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M64 40Q68 44 64 48Q60 44 64 40Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M64 49Q68 53 64 57Q60 53 64 49Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M64 58Q68 62 64 66Q60 62 64 58Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M64 66L68 72L64 80L60 72Z' fill='%23b88a30'/%3E%3Cpath d='M78 0V40' stroke='%23a8842f' stroke-width='0.6'/%3E%3Cpath d='M78 4Q82 8 78 12Q74 8 78 4Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M78 13Q82 17 78 21Q74 17 78 13Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M78 22Q82 26 78 30Q74 26 78 22Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M78 36L82 42L78 50L74 42Z' fill='%23b88a30'/%3E%3Cpath d='M122 0V40' stroke='%23a8842f' stroke-width='0.6'/%3E%3Cpath d='M122 4Q126 8 122 12Q118 8 122 4Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M122 13Q126 17 122 21Q118 17 122 13Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M122 22Q126 26 122 30Q118 26 122 22Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M122 36L126 42L122 50L118 42Z' fill='%23b88a30'/%3E%3Cpath d='M136 0V70' stroke='%23a8842f' stroke-width='0.6'/%3E%3Cpath d='M136 4Q140 8 136 12Q132 8 136 4Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M136 13Q140 17 136 21Q132 17 136 13Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M136 22Q140 26 136 30Q132 26 136 22Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M136 31Q140 35 136 39Q132 35 136 31Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M136 40Q140 44 136 48Q132 44 136 40Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M136 49Q140 53 136 57Q132 53 136 49Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M136 58Q140 62 136 66Q132 62 136 58Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M136 66L140 72L136 80L132 72Z' fill='%23b88a30'/%3E%3Cpath d='M150 0V56' stroke='%23a8842f' stroke-width='0.6'/%3E%3Cpath d='M150 4Q154 8 150 12Q146 8 150 4Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M150 13Q154 17 150 21Q146 17 150 13Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M150 22Q154 26 150 30Q146 26 150 22Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M150 31Q154 35 150 39Q146 35 150 31Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M150 40Q154 44 150 48Q146 44 150 40Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M150 52L154 58L150 66L146 58Z' fill='%23b88a30'/%3E%3Cpath d='M164 0V82' stroke='%23a8842f' stroke-width='0.6'/%3E%3Cpath d='M164 4Q168 8 164 12Q160 8 164 4Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M164 13Q168 17 164 21Q160 17 164 13Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M164 22Q168 26 164 30Q160 26 164 22Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M164 31Q168 35 164 39Q160 35 164 31Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M164 40Q168 44 164 48Q160 44 164 40Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M164 49Q168 53 164 57Q160 53 164 49Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M164 58Q168 62 164 66Q160 62 164 58Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M164 67Q168 71 164 75Q160 71 164 67Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M164 78L168 84L164 92L160 84Z' fill='%23b88a30'/%3E%3C/svg%3E") center top / 100% auto no-repeat,
     radial-gradient(ellipse 34% 66% at 50% 100%, rgba(255, 255, 255, 0.95), transparent);
@@ -1183,6 +1183,7 @@ html.is-locked body {
   border: 2px solid #bd8f35;
   border-top: 0;
   border-radius: 0 0 18px 18px;
+  box-shadow: 0 12px 18px -6px rgba(88, 66, 40, 0.22);
   background: linear-gradient(180deg, var(--paper) 55%, color-mix(in srgb, var(--wash) 45%, var(--paper)));
 }
 
@@ -1201,8 +1202,7 @@ html.is-locked body {
   width: 100%;
   aspect-ratio: 960 / 640;
   max-height: 150px;
-  background: url("/art/posy-blush.webp") center / contain no-repeat;
-  filter: var(--posy);
+  background: var(--posy) center / contain no-repeat;
   translate: -50% 0;
   pointer-events: none;
 }
@@ -1231,4 +1231,12 @@ html.is-locked body {
   font-family: var(--display);
   font-size: 19px;
   font-weight: 600;
+}
+
+.festivities .event-crown > :is(.event-couple, .event-art) {
+  z-index: 2;
+}
+
+.festivities .event-title {
+  text-shadow: 0 1px 0 #fff;
 }
