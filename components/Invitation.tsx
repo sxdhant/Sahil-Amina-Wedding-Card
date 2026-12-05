@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import type { Wedding } from "../content/wedding"
-import { BoxScene } from "../design/BoxScene"
 import { InvitationPage } from "../design/InvitationPage"
 import { cx } from "../design/shared"
 import { BackdropFilm } from "./BackdropFilm"
@@ -13,7 +12,7 @@ import { Location } from "./sections/Location"
 import { Reception } from "./sections/Reception"
 import { SaveTheDate } from "./sections/SaveTheDate"
 
-/** closed → opening (the lid lifts) → leaving (cross-fade to the card) → open */
+/** closed → opening (zoom into the box) → leaving (cross-fade to the card) → open */
 type Phase = "closed" | "opening" | "leaving" | "open"
 
 export function Invitation({ wedding, photos }: { wedding: Wedding; photos: string[] }) {
@@ -41,8 +40,8 @@ export function Invitation({ wedding, photos }: { wedding: Wedding; photos: stri
     const quick = prefersReducedMotion()
     setPhase("opening")
     timers.current.push(
-      window.setTimeout(() => setPhase("leaving"), quick ? 50 : 2300),
-      window.setTimeout(() => setPhase("open"), quick ? 120 : 3300),
+      window.setTimeout(() => setPhase("leaving"), quick ? 50 : 1300),
+      window.setTimeout(() => setPhase("open"), quick ? 120 : 2300),
     )
   }, [phase])
 
@@ -67,18 +66,17 @@ export function Invitation({ wedding, photos }: { wedding: Wedding; photos: stri
 
       {phase !== "open" && (
         <div className={cx("opening", "frame", `is-${phase}`)}>
-          <BoxScene lid={phase === "closed" ? 0 : 1} glow={phase === "closed" ? 0 : 1}>
-            <div className="opening-caption">
-              <p className="opening-names">
-                <span className="together">
-                  {groom.name} <span>&amp;</span>
-                </span>{" "}
-                <span className="together">{bride.name}</span>
-              </p>
-              <p className="opening-hint">Tap to open your invitation</p>
-            </div>
-            <button type="button" className="opening-hit" onClick={open} aria-label="Open the invitation" />
-          </BoxScene>
+          {/* The artwork already carries the names and the "Tap to open" line. */}
+          <img className="opening-fill" src="/art/opening.webp" alt="" />
+          <div className="opening-art">
+            <img
+              src="/art/opening.webp"
+              alt={`${groom.name} & ${bride.name}. Tap to open your invitation`}
+              fetchPriority="high"
+            />
+          </div>
+          <div className="opening-glow" />
+          <button type="button" className="opening-hit" onClick={open} aria-label="Open the invitation" />
         </div>
       )}
 
