@@ -889,3 +889,36 @@ html.is-locked body {
     opacity: 0.25;
   }
 }
+
+/* The dancing couple, faded inside the arch: raise the wash to fade them more. */
+.reception-section .reception-card {
+  background:
+    linear-gradient(rgba(255, 251, 248, 0.68), rgba(255, 251, 248, 0.68)),
+    url("/art/walima-bg.webp") center / cover no-repeat,
+    #d9cab7;
+}
+
+/* A roomier arch: the heading sits above the bride, the wording below her face.
+   The picture's height is fixed to the arch's width, so the gap matches her. */
+.reception-section .reception-card {
+  min-height: 0;
+  padding-top: 12.5cqw;
+  padding-bottom: calc(58px + 4cqw);
+  background-size: auto, auto 156cqw, auto;
+  background-position: center, center 6.5cqw, center;
+}
+
+.reception-section .reception-divider {
+  margin: 8px 0 28cqw;
+}
+
+/* Fade the top of the picture into the card so no edge shows. */
+.reception-section .reception-card {
+  background-image:
+    linear-gradient(rgba(255, 251, 248, 0.68), rgba(255, 251, 248, 0.68)),
+    linear-gradient(#d9cab7 6.5cqw, transparent 18.5cqw),
+    url("/art/walima-bg.webp");
+  background-size: auto, auto, auto 156cqw;
+  background-position: center, center, center 6.5cqw;
+  background-repeat: repeat, no-repeat, no-repeat;
+}
