@@ -54,7 +54,7 @@ export function Invitation({ wedding, photos }: { wedding: Wedding; photos: stri
       <main ref={card} className="phone frame" tabIndex={-1} inert={mounted && phase !== "open"}>
         <section className={cx("hero", started && "is-in")} aria-label="Invitation">
           <InvitationPage wedding={wedding} backdrop={<BackdropFilm />}>
-            <Motes />
+            <Motes size={2.8} />
             <span className="scroll-cue" aria-hidden="true" />
           </InvitationPage>
         </section>
@@ -98,6 +98,9 @@ export function Invitation({ wedding, photos }: { wedding: Wedding; photos: stri
             <img className="box-flap" src="/art/opening.webp" alt="" />
             <HangingLantern className="opening-lantern is-high" />
             <HangingLantern className="opening-lantern is-low" />
+            <div className="opening-verse" role="img" aria-label="وخلقناكم أزواجا — And We created you in pairs" lang="ar">
+              <i />
+            </div>
             <div className="box-sparks">
               {[24, 35, 44, 52, 61, 68, 77].map((x, i) => (
                 <i key={x} style={{ left: `${x}%`, "--n": i } as CSSProperties} />

@@ -28,13 +28,13 @@ export function Festivities({ wedding }: { wedding: Wedding }) {
   }
 
   return (
-    <section className="section festivities" aria-label="The festivities">
+    <section className="section festivities" aria-label="Golden Moments">
       <div className="flora-anchor is-first">
         <Parallax speed={0.11} className="float is-right">
           <img src={asset("art/jasmine.webp")} alt="" loading="lazy" />
         </Parallax>
       </div>
-      <SectionHead title="The festivities" />
+      <SectionHead title="Golden Moments" />
       <Reveal>
         <ol ref={list} className="event-list" onScroll={track} tabIndex={0} aria-label="Celebrations, scroll sideways">
           {wedding.events.map((event) => (

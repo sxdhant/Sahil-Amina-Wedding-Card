@@ -111,7 +111,7 @@ export function SaveScreen({ wedding, length }: ScreenProps) {
     <Screen length={length} className="v-top v-save">
       {/* Rolled up, the scroll sits near the middle; the view follows as it unrolls. */}
       <div className="v-follow" style={{ translate: `0 ${(1 - open) * 128}px`, "--shine": `${100 - Math.min(1, (frame % 108) / 60) * 100}%` } as CSSProperties}>
-        <Heading title="Save the date" />
+        <Heading title="Save The Date" />
         <ParchmentScroll
           open={open}
           tassel={
@@ -137,7 +137,7 @@ export function FestivitiesScreen({ wedding, length }: ScreenProps) {
   return (
     <Screen length={length} className="v-top v-festivities">
       <Img className="v-sprig is-right" src={asset("art/jasmine.webp")} alt="" style={{ translate: `0 ${float * 9}px` }} />
-      <Heading title="The festivities" />
+      <Heading title="Golden Moments" />
       <div className="v-stack">
         {wedding.events.map((event, i) => {
           const start = 16 + i * PER_EVENT

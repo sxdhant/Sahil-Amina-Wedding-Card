@@ -919,3 +919,316 @@ html.is-locked body {
   height: 64%;
   background: repeating-linear-gradient(#8a6626 0 5px, #c9a45a 5px 8px);
 }
+
+/* The verse between the box and the names, white with a warm shadow so it shows on the marble. */
+.opening-verse {
+  position: absolute;
+  top: 57.8%;
+  left: 50%;
+  width: 33%;
+  aspect-ratio: 1062 / 375;
+  translate: -50% 0;
+  filter: drop-shadow(0 0 1px #6b4310) drop-shadow(0 0 2px #7a4e14) drop-shadow(0 1px 5px rgba(107, 67, 16, 0.6));
+}
+
+.opening-verse i {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  mask: url("/art/verse.webp") center / 100% 100% no-repeat;
+}
+
+/* Tighter joins between Save The Date, Golden Moments, the Walima and Finding us. */
+.phone > .section.save {
+  padding-bottom: 28px;
+}
+
+.phone > .section.festivities {
+  padding: 36px 0 14px;
+}
+
+.phone .reception-section .reception {
+  padding-top: 10px;
+  padding-bottom: 84px;
+}
+
+.phone .reception-section .reception-rose {
+  width: 34cqw;
+}
+
+.phone .reception-section .reception-jasmine {
+  width: 38cqw;
+}
+
+.phone > .section.location {
+  padding-top: 30px;
+}
+
+/* ── Closing page decorations ── */
+.closing-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.closing-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  fill: none;
+}
+
+.closing-lights path {
+  stroke: #a8854f;
+  stroke-width: 1;
+}
+
+.closing-lights .bulb {
+  fill: #ffd778;
+}
+
+.closing-lights .halo {
+  fill: rgba(255, 203, 92, 0.35);
+  animation: bulb 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--n) * -0.8s);
+}
+
+@keyframes bulb {
+  50% { opacity: 0.15; }
+}
+
+.closing-star {
+  position: absolute;
+  background: #c79a3e;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  animation: twinkle 3.2s ease-in-out infinite both;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.1; scale: 0.4; }
+  50% { opacity: 0.95; scale: 1; rotate: 45deg; }
+}
+
+.closing-petal {
+  position: absolute;
+  top: -5%;
+  border-radius: 80% 10% 80% 40%;
+  background: linear-gradient(140deg, #fbe3dc, #dc9d97);
+  opacity: 0;
+  animation: petal-fall linear infinite;
+}
+
+@keyframes petal-fall {
+  0% { top: -5%; translate: 0 0; rotate: 0deg; opacity: 0; }
+  8% { opacity: 0.85; }
+  50% { translate: var(--drift) 0; }
+  88% { opacity: 0.7; }
+  100% { top: 103%; translate: 0 0; rotate: 420deg; opacity: 0; }
+}
+
+/* A slowly turning halo behind the crescent. */
+.closing-section .closing-crescent {
+  position: relative;
+  isolation: isolate;
+}
+
+.closing-section .closing-crescent::before,
+.closing-section .closing-crescent::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.closing-section .closing-crescent::before {
+  background: repeating-conic-gradient(rgba(190, 147, 62, 0.5) 0 4deg, transparent 4deg 15deg);
+  mask: radial-gradient(closest-side, transparent 52%, #000 60%, transparent 100%);
+  animation: halo-turn 40s linear infinite;
+}
+
+.closing-section .closing-crescent::after {
+  background: radial-gradient(closest-side, rgba(255, 221, 140, 0.65), transparent);
+  animation: bulb 3.6s ease-in-out infinite;
+}
+
+@keyframes halo-turn {
+  to { rotate: 360deg; }
+}
+
+.closing-section .closing-lantern {
+  transform-origin: 50% 0;
+  animation: sway 5s ease-in-out infinite alternate;
+}
+
+.closing-section .closing-lantern.is-right {
+  animation-delay: -2.5s;
+}
+
+.closing-section .closing-flora {
+  transform-origin: 50% 100%;
+  animation: sway 7s ease-in-out infinite alternate;
+}
+
+.closing-section .closing-flora.is-right {
+  animation-delay: -3s;
+}
+
+@keyframes sway {
+  from { rotate: -3deg; }
+  to { rotate: 3deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closing-petal { display: none; }
+  .closing-star { animation: none; opacity: 0.7; }
+  .closing-lights .halo,
+  .closing-section .closing-crescent::before,
+  .closing-section .closing-crescent::after,
+  .closing-section .closing-lantern,
+  .closing-section .closing-flora { animation: none; }
+}
+
+/* ── Golden Moments cards: jewel colours, gilded frame, flowers and soft detail ── */
+.festivities .event[data-event="haldi"] {
+  --paper: #fff7dc !important;
+  --wash: #ffcf3f !important;
+  --accent: #d89400 !important;
+  --ink: #9a6200;
+  --posy: sepia(0.9) saturate(3.2) hue-rotate(-6deg);
+}
+
+.festivities .event[data-event="nikah"] {
+  --paper: #f6f7ee !important;
+  --wash: #a9c4a2 !important;
+  --accent: #4f7a5a !important;
+  --ink: #2f5a41;
+  --posy: saturate(1.2);
+}
+
+.festivities .event[data-event="reception"] {
+  --paper: #f8f0e6 !important;
+  --wash: #b08463 !important;
+  --accent: #7a4a2b !important;
+  --ink: #5f3820;
+  --posy: sepia(0.75) saturate(1.5) brightness(0.92);
+}
+
+.festivities .event {
+  position: relative;
+  filter: drop-shadow(0 0 1px #c99b45) drop-shadow(0 14px 18px rgba(88, 66, 40, 0.2));
+}
+
+.festivities .event-line {
+  stroke: #bd8f35;
+  stroke-width: 2.4;
+}
+
+.festivities .event-line.is-inner {
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+  stroke-linecap: round;
+  opacity: 1;
+}
+
+.festivities .event-wash {
+  opacity: 0.75;
+}
+
+/* Strings of jasmine hanging either side of the couple, over a soft glow. */
+.festivities .event-crown {
+  isolation: isolate;
+}
+
+.festivities .event-crown > svg:first-child {
+  position: relative;
+  z-index: -2;
+}
+
+.festivities .event-crown::before {
+  content: "";
+  position: absolute;
+  inset: 24% 0 0;
+  z-index: -1;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='xMidYMin meet'%3E%3Cpath d='M36 0V82' stroke='%23a8842f' stroke-width='0.6'/%3E%3Cpath d='M36 4Q40 8 36 12Q32 8 36 4Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M36 13Q40 17 36 21Q32 17 36 13Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M36 22Q40 26 36 30Q32 26 36 22Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M36 31Q40 35 36 39Q32 35 36 31Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M36 40Q40 44 36 48Q32 44 36 40Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M36 49Q40 53 36 57Q32 53 36 49Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M36 58Q40 62 36 66Q32 62 36 58Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M36 67Q40 71 36 75Q32 71 36 67Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M36 78L40 84L36 92L32 84Z' fill='%23b88a30'/%3E%3Cpath d='M50 0V56' stroke='%23a8842f' stroke-width='0.6'/%3E%3Cpath d='M50 4Q54 8 50 12Q46 8 50 4Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M50 13Q54 17 50 21Q46 17 50 13Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M50 22Q54 26 50 30Q46 26 50 22Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M50 31Q54 35 50 39Q46 35 50 31Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M50 40Q54 44 50 48Q46 44 50 40Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M50 52L54 58L50 66L46 58Z' fill='%23b88a30'/%3E%3Cpath d='M64 0V70' stroke='%23a8842f' stroke-width='0.6'/%3E%3Cpath d='M64 4Q68 8 64 12Q60 8 64 4Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M64 13Q68 17 64 21Q60 17 64 13Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M64 22Q68 26 64 30Q60 26 64 22Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M64 31Q68 35 64 39Q60 35 64 31Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M64 40Q68 44 64 48Q60 44 64 40Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M64 49Q68 53 64 57Q60 53 64 49Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M64 58Q68 62 64 66Q60 62 64 58Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M64 66L68 72L64 80L60 72Z' fill='%23b88a30'/%3E%3Cpath d='M78 0V40' stroke='%23a8842f' stroke-width='0.6'/%3E%3Cpath d='M78 4Q82 8 78 12Q74 8 78 4Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M78 13Q82 17 78 21Q74 17 78 13Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M78 22Q82 26 78 30Q74 26 78 22Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M78 36L82 42L78 50L74 42Z' fill='%23b88a30'/%3E%3Cpath d='M122 0V40' stroke='%23a8842f' stroke-width='0.6'/%3E%3Cpath d='M122 4Q126 8 122 12Q118 8 122 4Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M122 13Q126 17 122 21Q118 17 122 13Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M122 22Q126 26 122 30Q118 26 122 22Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M122 36L126 42L122 50L118 42Z' fill='%23b88a30'/%3E%3Cpath d='M136 0V70' stroke='%23a8842f' stroke-width='0.6'/%3E%3Cpath d='M136 4Q140 8 136 12Q132 8 136 4Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M136 13Q140 17 136 21Q132 17 136 13Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M136 22Q140 26 136 30Q132 26 136 22Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M136 31Q140 35 136 39Q132 35 136 31Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M136 40Q140 44 136 48Q132 44 136 40Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M136 49Q140 53 136 57Q132 53 136 49Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M136 58Q140 62 136 66Q132 62 136 58Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M136 66L140 72L136 80L132 72Z' fill='%23b88a30'/%3E%3Cpath d='M150 0V56' stroke='%23a8842f' stroke-width='0.6'/%3E%3Cpath d='M150 4Q154 8 150 12Q146 8 150 4Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M150 13Q154 17 150 21Q146 17 150 13Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M150 22Q154 26 150 30Q146 26 150 22Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M150 31Q154 35 150 39Q146 35 150 31Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M150 40Q154 44 150 48Q146 44 150 40Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M150 52L154 58L150 66L146 58Z' fill='%23b88a30'/%3E%3Cpath d='M164 0V82' stroke='%23a8842f' stroke-width='0.6'/%3E%3Cpath d='M164 4Q168 8 164 12Q160 8 164 4Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M164 13Q168 17 164 21Q160 17 164 13Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M164 22Q168 26 164 30Q160 26 164 22Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M164 31Q168 35 164 39Q160 35 164 31Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M164 40Q168 44 164 48Q160 44 164 40Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M164 49Q168 53 164 57Q160 53 164 49Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M164 58Q168 62 164 66Q160 62 164 58Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M164 67Q168 71 164 75Q160 71 164 67Z' fill='%23fff' stroke='%23b88a30' stroke-width='0.5'/%3E%3Cpath d='M164 78L168 84L164 92L160 84Z' fill='%23b88a30'/%3E%3C/svg%3E") center top / 100% auto no-repeat,
+    radial-gradient(ellipse 34% 66% at 50% 100%, rgba(255, 255, 255, 0.95), transparent);
+}
+
+/* Nikaah: a mosque skyline under a crescent and stars. */
+.festivities .event[data-event="nikah"] .event-crown::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cpath d='M25 100V60H23V57H26Q25 53 28 48Q31 53 30 57H33V60H31V100ZM169 100V60H167V57H170Q169 53 172 48Q175 53 174 57H177V60H175V100ZM38 100V82Q35 68.0 52 62Q69 68.0 66 82V100ZM134 100V82Q131 68.0 148 62Q165 68.0 162 82V100ZM65 100V90Q62 81.6 74 78Q86 81.6 83 90V100ZM117 100V90Q114 81.6 126 78Q138 81.6 135 90V100Z' fill='%234f7a5a' opacity='0.55'/%3E%3Cpath d='M44 26A13 13 0 1 0 56 44A10.5 10.5 0 1 1 44 26Z' fill='%23b88a30'/%3E%3Cpath d='M62 23Q63.1 26.9 67 28Q63.1 29.1 62 33Q60.9 29.1 57 28Q60.9 26.9 62 23Z' fill='%23b88a30'/%3E%3Cpath d='M142 18Q143.32 22.68 148 24Q143.32 25.32 142 30Q140.68 25.32 136 24Q140.68 22.68 142 18Z' fill='%23b88a30'/%3E%3Cpath d='M158 38Q158.88 41.12 162 42Q158.88 42.88 158 46Q157.12 42.88 154 42Q157.12 41.12 158 38Z' fill='%23b88a30'/%3E%3Cpath d='M130 41Q130.66 43.34 133 44Q130.66 44.66 130 47Q129.34 44.66 127 44Q129.34 43.34 130 41Z' fill='%23b88a30'/%3E%3Cpath d='M30 30.5Q30.77 33.23 33.5 34Q30.77 34.77 30 37.5Q29.23 34.77 26.5 34Q29.23 33.23 30 30.5Z' fill='%23b88a30'/%3E%3C/svg%3E") center bottom / 100% auto no-repeat,
+    radial-gradient(ellipse 34% 66% at 50% 100%, rgba(255, 255, 255, 0.95), transparent);
+}
+
+/* Walima: tied-back drapes and a swag of lights. */
+.festivities .event[data-event="reception"] .event-crown::before {
+  clip-path: ellipse(43% 100% at 50% 100%);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cpath d='M18 8H66Q60 48 34 66Q44 78 46 100H18Z' fill='%238a5a38' opacity='0.5'/%3E%3Cpath d='M182 8H134Q140 48 166 66Q156 78 154 100H182Z' fill='%238a5a38' opacity='0.5'/%3E%3Cpath d='M34 8Q36 46 30 64M50 8Q48 42 33 65M31 68Q30 84 30 100M35 68Q38 84 39 100M166 8Q164 46 170 64M150 8Q152 42 167 65M169 68Q170 84 170 100M165 68Q162 84 161 100' fill='none' stroke='%23fff3e2' stroke-width='0.8' opacity='0.8'/%3E%3Cpath d='M27 64L40 67M173 64L160 67' stroke='%23c79a3e' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M22 12Q61 44 100 14Q139 44 178 12' fill='none' stroke='%23a8842f' stroke-width='0.7'/%3E%3Cpath d='M35 17Q35.88 20.12 39 21Q35.88 21.88 35 25Q34.12 21.88 31 21Q34.12 20.12 35 17Z' fill='%23b88a30'/%3E%3Cpath d='M50 23Q50.88 26.12 54 27Q50.88 27.88 50 31Q49.12 27.88 46 27Q49.12 26.12 50 23Z' fill='%23b88a30'/%3E%3Cpath d='M66 24Q66.88 27.12 70 28Q66.88 28.88 66 32Q65.12 28.88 62 28Q65.12 27.12 66 24Z' fill='%23b88a30'/%3E%3Cpath d='M83 19Q83.88 22.12 87 23Q83.88 23.88 83 27Q82.12 23.88 79 23Q82.12 22.12 83 19Z' fill='%23b88a30'/%3E%3Cpath d='M117 19Q117.88 22.12 121 23Q117.88 23.88 117 27Q116.12 23.88 113 23Q116.12 22.12 117 19Z' fill='%23b88a30'/%3E%3Cpath d='M134 24Q134.88 27.12 138 28Q134.88 28.88 134 32Q133.12 28.88 130 28Q133.12 27.12 134 24Z' fill='%23b88a30'/%3E%3Cpath d='M150 23Q150.88 26.12 154 27Q150.88 27.88 150 31Q149.12 27.88 146 27Q149.12 26.12 150 23Z' fill='%23b88a30'/%3E%3Cpath d='M165 17Q165.88 20.12 169 21Q165.88 21.88 165 25Q164.12 21.88 161 21Q164.12 20.12 165 17Z' fill='%23b88a30'/%3E%3C/svg%3E") center bottom / 100% auto no-repeat,
+    radial-gradient(ellipse 34% 66% at 50% 100%, rgba(255, 255, 255, 0.95), transparent);
+}
+
+.festivities .event-body {
+  padding-bottom: 134px;
+  overflow: hidden;
+  border: 2px solid #bd8f35;
+  border-top: 0;
+  border-radius: 0 0 18px 18px;
+  background: linear-gradient(180deg, var(--paper) 55%, color-mix(in srgb, var(--wash) 45%, var(--paper)));
+}
+
+.festivities .event-body::before {
+  inset: 0 6px 6px;
+  border: 1px dashed rgba(189, 143, 53, 0.65);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+}
+
+.festivities .event-body::after {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  width: 100%;
+  aspect-ratio: 960 / 640;
+  max-height: 150px;
+  background: url("/art/posy-blush.webp") center / contain no-repeat;
+  filter: var(--posy);
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.festivities .event-title {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 42px;
+  text-shadow: 0 1px 0 #fff, 0 3px 10px color-mix(in srgb, var(--wash) 80%, transparent);
+}
+
+.festivities .event-title::after {
+  content: "✦  ❖  ✦";
+  width: auto;
+  height: auto;
+  margin: 2px auto 10px;
+  background: none;
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-shadow: none;
+}
+
+.festivities .event-when {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 600;
+}

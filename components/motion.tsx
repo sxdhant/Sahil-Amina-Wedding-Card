@@ -91,7 +91,7 @@ export function Parallax({ speed = 0.08, className, children }: { speed?: number
 }
 
 /** A few gold motes rising slowly. Runs only while on screen. */
-export function Motes({ count = 18 }: { count?: number }) {
+export function Motes({ count = 18, size = 1 }: { count?: number; size?: number }) {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const canvas = ref.current
@@ -129,7 +129,7 @@ export function Motes({ count = 18 }: { count?: number }) {
         const x = mote.x * width + Math.sin(now / 2600 + mote.phase) * 7
         const alpha = 0.22 + 0.32 * (0.5 + 0.5 * Math.sin(now / 1300 + mote.phase * 3))
         context.beginPath()
-        context.arc(x, mote.y * height, mote.r, 0, Math.PI * 2)
+        context.arc(x, mote.y * height, mote.r * size, 0, Math.PI * 2)
         context.fillStyle = `rgba(184, 148, 86, ${alpha})`
         context.fill()
       }
@@ -148,6 +148,6 @@ export function Motes({ count = 18 }: { count?: number }) {
       sizes.disconnect()
       visibility.disconnect()
     }
-  }, [count])
+  }, [count, size])
   return <canvas ref={ref} className="motes" aria-hidden="true" />
 }

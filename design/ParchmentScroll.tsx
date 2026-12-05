@@ -58,6 +58,7 @@ export function NikahDetails({ event, reception }: { event: WeddingEvent; recept
           </p>
           <p className="scroll-time">at {clockTime(reception.start)}</p>
           <p className="scroll-venue">{reception.venue}</p>
+          {reception.area && <p className="scroll-area">{reception.area}</p>}
         </>
       )}
       <p className="scroll-inshallah">In shaa Allah</p>

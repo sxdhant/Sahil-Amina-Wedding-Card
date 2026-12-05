@@ -40,7 +40,7 @@ export function ReceptionPanel({ wedding, reveal = cssReveal, className }: { wed
         <p {...line(5, "reception-where")}>
           {event.venue}
           {event.area && <br />}
-          {event.area}
+          {event.area && <span className="reception-area">{event.area}</span>}
         </p>
         {wedding.reception.note && <p {...line(6, "reception-note")}>{wedding.reception.note}</p>}
       </div>

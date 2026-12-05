@@ -103,7 +103,7 @@ export const wedding: Wedding = {
       start: "2027-01-06T19:30",
       durationMinutes: 240,
       venue: "Shamiyana Palace",
-      area: "",
+      area: "Boriyakhurd, Azaad Nagar Rd, Raipur (C.G)",
       dressCode: "",
       swatches: [
         { name: "beige", hex: "#DCCBB0" },
@@ -125,7 +125,7 @@ export const wedding: Wedding = {
   location: {
     // The reception venue. The map card and "Copy address" use it.
     venue: "Shamiyana Palace",
-    addressLines: [],
+    addressLines: ["Boriyakhurd, Azaad Nagar Rd", "Raipur (C.G)"],
     mapsUrl: "https://maps.app.goo.gl/25Erny5cAMiPg27i6",
   },
 

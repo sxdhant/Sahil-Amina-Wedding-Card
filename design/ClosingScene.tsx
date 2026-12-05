@@ -55,7 +55,7 @@ export function ClosingScene({
         <p {...line(6, "closing-blessing")}>May Allah bless this beautiful beginning.</p>
       </div>
 
-      <Img className="closing-flora is-left" src={asset("art/corner-bl.webp")} alt="" loading="lazy" />
+      <Img className="closing-flora is-left" src={asset("art/corner-bl.webp")} alt="" />
       <Img className="closing-flora is-right" src={asset("art/rose.webp")} alt="" loading="lazy" />
       {children}
     </div>

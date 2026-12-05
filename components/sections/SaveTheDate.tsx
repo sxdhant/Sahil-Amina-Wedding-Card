@@ -70,8 +70,8 @@ export function SaveTheDate({ wedding }: { wedding: Wedding }) {
   }
 
   return (
-    <section className="section save" aria-label="Save the date">
-      <SectionHead title="Save the date" />
+    <section className="section save" aria-label="Save The Date">
+      <SectionHead title="Save The Date" />
       <div ref={wrap} className={cx("save-scroll", open ? "is-open" : "is-closed", drag !== null && "is-dragging")}>
         <ParchmentScroll
           id="nikah-details"

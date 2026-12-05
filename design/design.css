@@ -1456,3 +1456,14 @@
   translate: -50% 0;
   pointer-events: none;
 }
+
+.scroll-area {
+  font-size: 0.8em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.reception-area {
+  font-size: 0.72em;
+  font-weight: 500;
+}
