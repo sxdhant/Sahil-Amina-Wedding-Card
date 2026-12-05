@@ -16,6 +16,23 @@ export function SaveTheDate({ wedding }: { wedding: Wedding }) {
   const swallowClick = useRef(false)
   const wrap = useRef<HTMLDivElement>(null)
 
+  // Scrolling down to the scroll unrolls it; scrolling back up rolls it again.
+  // Only crossing the line counts, so a tap or pull holds until then.
+  useEffect(() => {
+    let reached = false
+    const check = () => {
+      const element = wrap.current
+      if (!element) return
+      // The top edge stays put while the paper grows, so this cannot flicker.
+      const now = element.getBoundingClientRect().top < window.innerHeight * 0.55
+      if (now === reached || gesture.current) return
+      reached = now
+      setOpen(now)
+    }
+    window.addEventListener("scroll", check, { passive: true })
+    return () => window.removeEventListener("scroll", check)
+  }, [])
+
   // Pulling the tassel unrolls the parchment under the finger, one to one.
   const down = (e: PointerEvent<HTMLButtonElement>) => {
     const paper = wrap.current?.querySelector<HTMLElement>(".scroll-paper")
@@ -81,7 +98,7 @@ export function SaveTheDate({ wedding }: { wedding: Wedding }) {
         </ParchmentScroll>
       </div>
       <p className="save-hint" aria-hidden="true">
-        {open ? "Tap the tassel to roll it up" : "Pull the tassel down, or tap it"}
+        {open ? "Tap the tassel to roll it up" : "Scroll down, or tap the tassel"}
       </p>
 
       <Reveal className="save-after">
