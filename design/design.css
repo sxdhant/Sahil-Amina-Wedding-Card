@@ -824,6 +824,16 @@
   translate: -50% 0;
 }
 
+/* A picture standing in the arch, in place of the line drawing. */
+.event-crown .event-couple {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 90%;
+  width: auto;
+  translate: -50% 0;
+}
+
 .event-body {
   position: relative;
   margin-top: -1px;

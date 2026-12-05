@@ -5,7 +5,7 @@ import type { EventId, WeddingEvent } from "../content/wedding"
 import { clockTime, dayAndDate } from "../lib/dates"
 import { archPath } from "./geometry"
 import { EventArt } from "./illustrations"
-import { cx } from "./shared"
+import { cx, useAsset, useImage } from "./shared"
 
 /** Each celebration has its own colour: card paper, wash behind the drawing, and accent. */
 export const EVENT_COLOURS: Record<EventId, { paper: string; wash: string; accent: string }> = {
@@ -16,8 +16,17 @@ export const EVENT_COLOURS: Record<EventId, { paper: string; wash: string; accen
   reception: { paper: "#F4ECDE", wash: "#E2D1B1", accent: "#B7A183" },
 }
 
+/** Celebrations that show a picture in the arch instead of a line drawing. */
+const PICTURES: Partial<Record<EventId, string>> = {
+  haldi: "art/haldi-couple.webp",
+  nikah: "art/nikah-couple.webp",
+  reception: "art/walima-couple.webp",
+}
+
 export function EventCard({ event, className, style }: { event: WeddingEvent; className?: string; style?: CSSProperties }) {
   const colour = EVENT_COLOURS[event.id]
+  const asset = useAsset()
+  const Img = useImage()
   const vars = { "--paper": colour.paper, "--wash": colour.wash, "--accent": colour.accent, ...style } as CSSProperties
   return (
     <article className={cx("event", className)} data-event={event.id} style={vars}>
@@ -28,7 +37,7 @@ export function EventCard({ event, className, style }: { event: WeddingEvent; cl
           <path className="event-wash" d={archPath(320, 190, 130, 22)} />
           <path className="event-line is-inner" d={archPath(320, 190, 134, 8, true)} />
         </svg>
-        <EventArt id={event.id} />
+        {PICTURES[event.id] ? <Img className="event-couple" src={asset(PICTURES[event.id]!)} alt="" /> : <EventArt id={event.id} />}
       </div>
       <div className="event-body">
         <h3 className="event-title">{event.title}</h3>
