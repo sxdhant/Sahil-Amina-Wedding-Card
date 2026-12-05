@@ -770,3 +770,19 @@ html.is-locked body {
 .phone .closing {
   background: transparent;
 }
+
+/* ── Celebration cards: all as tall as the tallest ── */
+
+.event-list {
+  align-items: stretch;
+}
+
+.event-list .event {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.event-list .event-body {
+  flex: 1;
+}
