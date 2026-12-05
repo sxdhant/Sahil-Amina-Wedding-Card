@@ -6,14 +6,14 @@ import { useId, type CSSProperties } from "react"
  * A brass Moroccan lantern lit from inside, hung from the point of the arch.
  * `swing` (degrees) and `glow` (0…1) drive it in the video; on the website CSS does.
  */
-export function HangingLantern({ swing, glow }: { swing?: number; glow?: number }) {
+export function HangingLantern({ swing, glow, className }: { swing?: number; glow?: number; className?: string }) {
   const id = useId().replace(/:/g, "")
   const url = (name: string) => `url(#${id}-${name})`
   const links = Array.from({ length: 7 }, (_, i) => 3 + i * 9)
   const lit: CSSProperties | undefined = glow === undefined ? undefined : { opacity: glow, animation: "none" }
 
   return (
-    <div className="hanging-lantern" style={swing === undefined ? undefined : { rotate: `${swing}deg`, animation: "none" }} aria-hidden="true">
+    <div className={className ? `hanging-lantern ${className}` : "hanging-lantern"} style={swing === undefined ? undefined : { rotate: `${swing}deg`, animation: "none" }} aria-hidden="true">
       <div className="hanging-halo" style={lit} />
       <svg viewBox="0 0 120 240">
         <defs>

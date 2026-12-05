@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react"
 import type { Wedding } from "../content/wedding"
+import { HangingLantern } from "../design/HangingLantern"
 import { InvitationPage } from "../design/InvitationPage"
 import { cx } from "../design/shared"
 import { BackdropFilm } from "./BackdropFilm"
@@ -95,6 +96,8 @@ export function Invitation({ wedding, photos }: { wedding: Wedding; photos: stri
             </svg>
             <div className="box-flap is-under" />
             <img className="box-flap" src="/art/opening.webp" alt="" />
+            <HangingLantern className="opening-lantern is-high" />
+            <HangingLantern className="opening-lantern is-low" />
             <div className="box-sparks">
               {[24, 35, 44, 52, 61, 68, 77].map((x, i) => (
                 <i key={x} style={{ left: `${x}%`, "--n": i } as CSSProperties} />

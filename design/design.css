@@ -1156,22 +1156,20 @@
   text-align: center;
 }
 
-.closing-lantern {
-  position: absolute;
+/* The same lantern as on the invitation page, one on each side. */
+.closing .closing-lantern {
   top: 0;
-  width: 40cqw;
-  height: auto;
-  overflow: visible;
-  transform-origin: 50% 0;
-  pointer-events: none;
+  height: 40cqw;
+  translate: none;
 }
 
-.closing-lantern.is-left {
-  left: -13cqw;
+.closing .closing-lantern.is-left {
+  left: 1cqw;
 }
 
-.closing-lantern.is-right {
-  right: -13cqw;
+.closing .closing-lantern.is-right {
+  right: 1cqw;
+  left: auto;
 }
 
 .closing-text {

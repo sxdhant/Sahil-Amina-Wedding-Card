@@ -2,7 +2,8 @@
 
 import type { ReactNode } from "react"
 import type { Wedding } from "../content/wedding"
-import { Crescent, Lantern } from "./ornaments"
+import { HangingLantern } from "./HangingLantern"
+import { Crescent } from "./ornaments"
 import { NIKAH_DUA, cssReveal, cx, useAsset, type Reveal, useImage } from "./shared"
 
 export function ClosingScene({
@@ -28,8 +29,8 @@ export function ClosingScene({
   }
   return (
     <div className={cx("closing", className)}>
-      <Lantern chain={68} className="closing-lantern is-left" swing={lanterns?.[0].swing} glow={lanterns?.[0].glow} />
-      <Lantern chain={34} className="closing-lantern is-right" swing={lanterns?.[1].swing} glow={lanterns?.[1].glow} />
+      <HangingLantern className="closing-lantern is-left" swing={lanterns?.[0].swing} glow={lanterns?.[0].glow} />
+      <HangingLantern className="closing-lantern is-right" swing={lanterns?.[1].swing} glow={lanterns?.[1].glow} />
 
       <div className="closing-text">
         <div {...line(0, "closing-crescent")}>
