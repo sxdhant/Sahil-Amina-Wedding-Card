@@ -757,3 +757,16 @@ html.is-locked body {
 .hero .scroll-cue {
   bottom: calc(2.6svh + 8px);
 }
+
+/* ── Star paper: every section after the box and the first page ── */
+
+.phone > section:not(.hero) {
+  background: var(--champagne)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 14l5.3 5.2 7.5.1.1 7.5L50 32l-5.1 5.2-.1 7.5-7.5.1L32 50l-5.3-5.2-7.5-.1-.1-7.5L14 32l5.1-5.2.1-7.5 7.5-.1z' fill='none' stroke='%23b89a65' stroke-opacity='.28'/%3E%3C/svg%3E");
+}
+
+/* These two paint their own backgrounds inside the section. */
+.phone .reception,
+.phone .closing {
+  background: transparent;
+}
