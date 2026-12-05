@@ -786,3 +786,106 @@ html.is-locked body {
 .event-list .event-body {
   flex: 1;
 }
+
+/* ── Daawat-e-Walima: rose-gold arch, glossy title, soft sparkle ── */
+
+.reception-section .reception-card {
+  isolation: isolate;
+  padding: 84px 26px 58px;
+  border: 1.5px solid #c58f84;
+  border-radius: 50% 50% 20px 20px / 130px 130px 20px 20px;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(244, 206, 196, 0.42), transparent 62%),
+    linear-gradient(170deg, #fffdfa, #fdf6f1 55%, #f9ece6);
+  box-shadow:
+    0 0 0 5px #fbf4ee,
+    0 0 0 6px rgba(183, 110, 121, 0.55),
+    0 22px 44px rgba(120, 70, 66, 0.2);
+}
+
+/* The inner frame follows the arch. */
+.reception-section .reception-card::before {
+  inset: 9px;
+  border: 1px solid rgba(183, 110, 121, 0.45);
+  border-radius: 50% 50% 13px 13px / 121px 121px 13px 13px;
+}
+
+/* Three little stars close the foot of the card. */
+.reception-section .reception-card::after {
+  content: "✦  ❖  ✦";
+  position: absolute;
+  right: 0;
+  bottom: 20px;
+  left: 0;
+  color: #bd8079;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  white-space: pre;
+}
+
+.reception-section .reception-title {
+  font-weight: 700;
+  font-size: min(9.4cqw, 41px);
+  padding: 0.06em 0.04em 0.16em;
+  color: transparent;
+  background-image:
+    linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.95) 50%, transparent 62%),
+    linear-gradient(180deg, #cf8177 18%, #a9545f 40%, #7d3543 52%, #d08a79 62%, #a45260 76%, #7f3a47 100%);
+  background-size: 250% 100%, 100% 100%;
+  background-position: 62% 0, 0 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 1px 1px rgba(122, 56, 66, 0.35));
+  animation: gloss-sweep 3.6s ease-in-out infinite;
+}
+
+.reception-section .reception-divider .divider {
+  color: #bd8079;
+}
+
+.reception-section .reception-invite {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.reception-section .reception-when {
+  padding: 12px 0;
+  border-block: 1px solid rgba(183, 110, 121, 0.32);
+}
+
+.reception-section .reception-where {
+  color: #8a4552;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 20px;
+}
+
+/* Points of light that twinkle around the card. */
+.reception-section {
+  position: relative;
+}
+
+.reception-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 27%, #fff 0 1.5px, rgba(224, 160, 140, 0.7) 3px, transparent 7px),
+    radial-gradient(circle at 94% 34%, #fff 0 2px, rgba(224, 160, 140, 0.7) 4px, transparent 9px),
+    radial-gradient(circle at 4% 62%, #fff 0 2px, rgba(214, 175, 105, 0.7) 4px, transparent 9px),
+    radial-gradient(circle at 96% 70%, #fff 0 1.5px, rgba(214, 175, 105, 0.7) 3px, transparent 7px),
+    radial-gradient(circle at 14% 88%, #fff 0 1.5px, rgba(224, 160, 140, 0.7) 3px, transparent 7px),
+    radial-gradient(circle at 86% 8%, #fff 0 1.5px, rgba(214, 175, 105, 0.7) 3px, transparent 7px);
+  animation: twinkle 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.25;
+  }
+}
