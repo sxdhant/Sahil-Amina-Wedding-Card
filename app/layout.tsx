@@ -16,7 +16,7 @@ const { groom, bride } = wedding.couple
 const main = wedding.events.find((e) => e.id === wedding.mainEventId) ?? wedding.events[0]
 
 export const metadata: Metadata = {
-  title: `${groom.name} & ${bride.name} | Nikaah invitation`,
+  title: `${groom.name} & ${bride.name} | Walima invitation`,
   description: `Together with their families, ${groom.name} and ${bride.name} invite you to their ${main.title} on ${longDate(main.start)}.`,
   robots: { index: false, follow: false },
 }
