@@ -20,7 +20,7 @@ const SITE_URL = "https://sahil-amina-wedding.vercel.app/"
 const SHARE_IMAGE = `${SITE_URL}og-wedding.jpg`
 const SHARE_TITLE = `${groom.name} & ${bride.name} | Wedding Invitation`
 const SHARE_DESCRIPTION =
-  "With the blessings of Allah, Sheikh Sahil Azad and Amina Shirin invite you to celebrate their wedding. Nikaah: 4 January 2027."
+  "With the blessings of Allah, Sheikh Sahil Azad and Amina Shirin invite you to celebrate their wedding. Walima: 6 January 2027."
 
 export const metadata: Metadata = {
   title: `${groom.name} & ${bride.name} | Walima invitation`,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     siteName: SHARE_TITLE,
     title: SHARE_TITLE,
     description: SHARE_DESCRIPTION,
-    images: [{ url: SHARE_IMAGE, width: 1200, height: 630, type: "image/jpeg", alt: `${groom.name} & ${bride.name} | Nikaah, 4 January 2027` }],
+    images: [{ url: SHARE_IMAGE, width: 1200, height: 630, type: "image/jpeg", alt: `${groom.name} & ${bride.name} | Walima, 6 January 2027` }],
   },
   twitter: {
     card: "summary_large_image",
