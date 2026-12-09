@@ -17,7 +17,7 @@ const main = wedding.events.find((e) => e.id === wedding.mainEventId) ?? wedding
 
 // What WhatsApp, Telegram, iMessage and the like show when the link is shared.
 const SITE_URL = "https://sahil-amina-wedding.vercel.app/"
-const SHARE_IMAGE = `${SITE_URL}og-wedding.jpg`
+const SHARE_IMAGE = `${SITE_URL}og-walima.jpg`
 const SHARE_TITLE = `${groom.name} & ${bride.name} | Wedding Invitation`
 const SHARE_DESCRIPTION =
   "With the blessings of Allah, Sheikh Sahil Azad and Amina Shirin invite you to celebrate their wedding. Walima: 6 January 2027."
